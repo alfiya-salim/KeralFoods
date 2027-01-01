@@ -1,0 +1,383 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | KeralaFoods</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .checkout-container {
+            max-width: 1100px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .checkout-heading {
+            margin-bottom: 35px;
+        }
+
+        .checkout-heading h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--green);
+            font-size: 40px;
+            margin: 10px 0;
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .checkout-card {
+            background: white;
+            padding: 30px;
+            border: 1px solid #e9e9e1;
+            border-radius: 6px;
+        }
+
+        .checkout-card h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--green);
+            font-size: 23px;
+            margin-bottom: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #e5e5dc;
+            border-radius: 4px;
+            outline: none;
+            background: #fff;
+            font-size: 13px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--green);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .payment-option {
+            border: 1px solid #d9e1d7;
+            background: #f7faf5;
+            padding: 16px;
+            border-radius: 5px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            font-size: 13px;
+        }
+
+        .payment-option input {
+            accent-color: var(--green);
+        }
+
+        .order-product {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 12px;
+        }
+
+        .order-product span:last-child {
+            font-weight: 600;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 17px;
+            font-size: 13px;
+        }
+
+        .summary-total {
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--green);
+        }
+
+        .place-order-button {
+            width: 100%;
+            border: none;
+            margin-top: 25px;
+            padding: 16px;
+            background: var(--green);
+            color: white;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .place-order-button:hover {
+            background: var(--dark-green);
+        }
+
+        .secure-note {
+            text-align: center;
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 15px;
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 45px 20px;
+            background: white;
+            border-radius: 6px;
+        }
+
+        .success-message h2 {
+            color: var(--green);
+            font-family: 'Playfair Display', serif;
+            margin: 15px 0;
+        }
+
+        .success-icon {
+            font-size: 50px;
+        }
+
+        @media(max-width: 750px) {
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .checkout-card {
+                padding: 20px;
+            }
+
+            .checkout-heading h1 {
+                font-size: 32px;
+            }
+        }
+
+        @media(max-width: 450px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="announcement">
+        ✦ THANK YOU FOR SHOPPING WITH KERALA FOODS ✦
+    </div>
+
+    <header class="header">
+        <a href="index.html" class="logo">
+            🌿 KERALA<span class="logo-highlight">FOODS</span>
+        </a>
+
+        <a href="cart.html" class="shop-link">
+            ← Back to Cart
+        </a>
+    </header>
+
+    <main class="checkout-container">
+
+        <div class="checkout-heading">
+            <span class="eyebrow">ALMOST THERE!</span>
+            <h1>Complete Your Order.</h1>
+            <p>Fill in your delivery details to enjoy the taste of Kerala.</p>
+        </div>
+
+        <div id="checkout-content" class="checkout-layout">
+
+            <!-- Customer Information -->
+            <section class="checkout-card">
+
+                <h2>Delivery Information</h2>
+
+                <form id="checkout-form">
+
+                    <div class="form-group">
+                        <label for="customer-name">Full Name *</label>
+                        <input
+                            type="text"
+                            id="customer-name"
+                            placeholder="Enter your full name"
+                            required
+                            minlength="2"
+                        >
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="customer-phone">Phone Number *</label>
+                            <input
+                                type="tel"
+                                id="customer-phone"
+                                placeholder="10-digit mobile number"
+                                pattern="[6-9][0-9]{9}"
+                                maxlength="10"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customer-email">Email Address</label>
+                            <input
+                                type="email"
+                                id="customer-email"
+                                placeholder="example@gmail.com"
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customer-address">Full Address *</label>
+                        <textarea
+                            id="customer-address"
+                            placeholder="House name, street, locality..."
+                            required
+                            minlength="10"
+                        ></textarea>
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="customer-city">City *</label>
+                            <input
+                                type="text"
+                                id="customer-city"
+                                placeholder="Your city"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customer-pincode">PIN Code *</label>
+                            <input
+                                type="text"
+                                id="customer-pincode"
+                                placeholder="6-digit PIN"
+                                pattern="[0-9]{6}"
+                                maxlength="6"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <h2>Payment Method</h2>
+
+                    <label class="payment-option">
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="Cash on Delivery"
+                            checked
+                        >
+                        <span>
+                            <strong>Cash on Delivery</strong><br>
+                            Pay when your order arrives.
+                        </span>
+                    </label>
+
+                    <button type="submit" class="place-order-button">
+                        Place Order →
+                    </button>
+
+                    <p class="secure-note">
+                        🌿 Thank you for supporting Kerala flavours.
+                    </p>
+
+                </form>
+
+            </section>
+
+            <!-- Order Summary -->
+            <aside class="checkout-card">
+
+                <h2>Your Order</h2>
+
+                <div id="checkout-products"></div>
+
+                <div class="summary-line">
+                    <span>Subtotal</span>
+                    <strong id="subtotal">₹0</strong>
+                </div>
+
+                <div class="summary-line">
+                    <span>Delivery</span>
+                    <strong id="delivery">₹0</strong>
+                </div>
+
+                <div class="summary-line summary-total">
+                    <span>Total</span>
+                    <span id="grand-total">₹0</span>
+                </div>
+
+                <p class="secure-note">
+                    Free delivery on orders above ₹999.
+                </p>
+
+            </aside>
+
+        </div>
+
+        <!-- Order Confirmation -->
+        <section id="success-message" class="success-message">
+            <div class="success-icon">✓</div>
+            <h2>Order Placed Successfully!</h2>
+            <p id="order-number"></p>
+            <p>Thank you for choosing KeralaFoods.</p>
+            <br>
+            <a href="index.html" class="primary-button">
+                Continue Shopping
+            </a>
+        </section>
+
+    </main>
+
+    <footer>
+        <h3>KERALA<span>FOODS</span></h3>
+        <p>Authentic flavours. Naturally Kerala.</p>
+        <small>© 2027 KeralaFoods. All rights reserved.</small>
+    </footer>
+
+    <script src="checkout.js"></script>
+
+</body>
+</html>
